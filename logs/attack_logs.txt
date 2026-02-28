@@ -1,0 +1,11 @@
+[**] [1:1000003:1] Nmap TCP Scan Detected [**]
+[Classification: Attempted Information Leak] [Priority: 2] 
+02/01-11:20:10.110223 10.0.0.5:54321 -> 192.168.1.10:80
+TCP TTL:50 TOS:0x0 ID:44321 IpLen:20 DgmLen:40 DF
+******S* Seq: 0x1A2B3C4D  Ack: 0x0  Win: 0x400  TcpLen: 20
+
+[**] [1:1000002:1] Potential SSH Brute Force Attack [**]
+[Classification: Suspicious Login] [Priority: 2] 
+02/01-14:45:12.789123 10.0.0.8:46210 -> 192.168.1.10:22
+TCP TTL:64 TOS:0x0 ID:11223 IpLen:20 DgmLen:60 DF
+***AP*** Seq: 0x98765432  Ack: 0x12345678  Win: 0x7D78  TcpLen: 32

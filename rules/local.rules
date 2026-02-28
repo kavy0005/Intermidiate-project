@@ -1,0 +1,17 @@
+# local.rules - Custom Snort Rules for Project 2
+
+# ----------------
+# Custom Detection Logic
+# ----------------
+
+# Rule 1: Detect ICMP Ping Flood (Potential DoS)
+# Alerts when a high volume of ICMP traffic is detected.
+alert icmp any any -> $HOME_NET any (msg:"Possible ICMP Ping Flood Attack"; sid:1000001; rev:1; classtype:attempted-dos;)
+
+# Rule 2: Detect SSH Brute Force Attempt
+# Alerts on multiple failed SSH login attempts on port 22.
+alert tcp any any -> $HOME_NET 22 (msg:"Potential SSH Brute Force Attack"; flags:S; threshold:type both, track by_src, count 5, seconds 60; sid:1000002; rev:1;)
+
+# Rule 3: Detect TCP Port Scanning (Nmap Scan)
+# Alerts when a TCP SYN scan is detected.
+alert tcp any any -> $HOME_NET any (msg:"Nmap TCP Scan Detected"; flags:S; detection_filter:track by_src, count 30, seconds 60; sid:1000003; rev:1;)
